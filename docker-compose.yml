@@ -1,0 +1,16 @@
+# AASB — AI Air Smartboard
+# Docker Compose configuration
+
+version: '3.8'
+
+services:
+  aasb:
+    build: .
+    container_name: aasb-smartboard
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
